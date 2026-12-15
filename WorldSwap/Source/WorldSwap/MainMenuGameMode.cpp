@@ -12,11 +12,6 @@ void AMainMenuGameMode::BeginPlay()
     if (UWorldSwapGameInstance* GI =
         Cast<UWorldSwapGameInstance>(GetGameInstance()))
     {
-        if (!GI->GetUIManager())
-        {
-            GI->CreateUIManager(GetWorld());
-        }
-
         if (UGameStateSubSystem* SM =
             GI->GetSubsystem<UGameStateSubSystem>())
         {

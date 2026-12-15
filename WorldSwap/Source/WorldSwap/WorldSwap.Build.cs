@@ -14,9 +14,6 @@ public class WorldSwap : ModuleRules
 			"Engine",
 			"InputCore",
 			"EnhancedInput",
-			"AIModule",
-			"StateTreeModule",
-			"GameplayStateTreeModule",
 			"UMG",
 			"Slate",
             "GameplayAbilities",
@@ -27,20 +24,7 @@ public class WorldSwap : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 
 		PublicIncludePaths.AddRange(new string[] {
-			"WorldSwap",
-			"WorldSwap/Variant_Platforming",
-			"WorldSwap/Variant_Platforming/Animation",
-			"WorldSwap/Variant_Combat",
-			"WorldSwap/Variant_Combat/AI",
-			"WorldSwap/Variant_Combat/Animation",
-			"WorldSwap/Variant_Combat/Gameplay",
-			"WorldSwap/Variant_Combat/Interfaces",
-			"WorldSwap/Variant_Combat/UI",
-			"WorldSwap/Variant_SideScrolling",
-			"WorldSwap/Variant_SideScrolling/AI",
-			"WorldSwap/Variant_SideScrolling/Gameplay",
-			"WorldSwap/Variant_SideScrolling/Interfaces",
-			"WorldSwap/Variant_SideScrolling/UI"
+			"WorldSwap"
 		});
 
 		// Uncomment if you are using Slate UI

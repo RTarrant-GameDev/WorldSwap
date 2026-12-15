@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "UObject/Object.h"
+#include "Subsystems/GameInstanceSubsystem.h"
 #include "GameStateSubSystem.h"
 #include "UIManager.generated.h"
 
@@ -11,33 +11,40 @@ class UUserWidget;
 class UGameStateSubSystem;
 
 UCLASS(BlueprintType, Blueprintable)
-class WORLDSWAP_API UUIManager : public UObject
+class WORLDSWAP_API UUIManager : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 	
 public:
-    void Initialize(UWorld* World);
+    virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+    virtual void Deinitialize() override;
+
+    void InitialiseForWorld(UWorld* World);
     void Shutdown();
 
     UFUNCTION()
     void HandleStateChanged(EGameState NewState);
+       
 private:
-    void ProcessStateChange();
 
+    void ProcessStateChange();
+#pragma region Widgets
     void ShowStartMenu();
     void ShowHUD();
     void ShowPauseMenu();
     void ShowGameOverMenu();
     void ShowLevelCompleteMenu();
     void ShowLevelSelectionMenu();
+#pragma endregion
 
     void SetUIOnlyMode();
     void SetGameOnlyMode();
 
-    virtual UWorld* GetWorld() const override;
-
     UPROPERTY()
     UUserWidget* CurrentWidget = nullptr;
+
+    UPROPERTY()
+    TObjectPtr<APlayerController> CachedPC;
 
     EGameState PendingState;
 };

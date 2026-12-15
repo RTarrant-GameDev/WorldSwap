@@ -22,7 +22,7 @@ void AWorldSwapGameMode::HandlePlayerDeath()
 	}
 	else
 	{
-		RestartGame(false);
+		RestartGame(ERestartReason::PlayerDeath);
 	}
 }
 
@@ -36,7 +36,7 @@ void AWorldSwapGameMode::SubtractFromLivesCount()
 	GetWSGI()->SubtractFromLivesCount();
 }
 
-int32 AWorldSwapGameMode::GetLivesCount()
+int32 AWorldSwapGameMode::GetLivesCount() const
 {
 	return GetWSGI()->GetLivesCount();
 }
@@ -48,17 +48,21 @@ void AWorldSwapGameMode::SetWorldSwapState(int32 swapState)
 	ResetWorldSwapTimer();
 }
 
-int32 AWorldSwapGameMode::GetWorldSwapState()
+int32 AWorldSwapGameMode::GetWorldSwapState() const
 {
 	return WorldSwapState;
 }
 
 void AWorldSwapGameMode::StartGame()
 {
-	TimerRef->StartTimer();
+	if (TimerRef)
+	{
+		TimerRef->StartTimer();
+	}
+
 	ScheduleNextWorldSwap();
 
-	GetWSGI()->SetLivesCount(3); // Reset lives ONLY here
+	GetWSGI()->SetLivesCount(StartingLives); // Reset lives ONLY here
 	if (UGameStateSubSystem* SM = GetGameStateSM())
 	{
 		SM->SetGameState(EGameState::Gameplay);
@@ -67,7 +71,10 @@ void AWorldSwapGameMode::StartGame()
 
 void AWorldSwapGameMode::PauseGame()
 {
-	TimerRef->PauseTimer();
+	if (TimerRef)
+	{
+		TimerRef->PauseTimer();
+	}
 
 	GetWorld()->GetTimerManager().PauseTimer(
 		WorldSwapTimerHandle);
@@ -80,7 +87,11 @@ void AWorldSwapGameMode::PauseGame()
 
 void AWorldSwapGameMode::ResumeGame()
 {
-	TimerRef->UnpauseTimer();
+	if (TimerRef)
+	{
+		TimerRef->UnpauseTimer();
+	}
+
 	GetWorld()->GetTimerManager().UnPauseTimer(
 		WorldSwapTimerHandle);
 	if (UGameStateSubSystem* SM = GetGameStateSM())
@@ -104,14 +115,22 @@ void AWorldSwapGameMode::GameOver()
 		SM->SetGameState(EGameState::GameOver);
 	}
 	
-	TimerRef->ResetTimer();
+	if (TimerRef)
+	{
+		TimerRef->ResetTimer();
+	}
+
 	GetWorld()->GetTimerManager().ClearTimer(
 		WorldSwapTimerHandle);
 }
 
 void AWorldSwapGameMode::LevelComplete()
 {
-	TimerRef->ResetTimer();
+	if (TimerRef)
+	{
+		TimerRef->ResetTimer();
+	}
+
 	GetWorld()->GetTimerManager().ClearTimer(
 		WorldSwapTimerHandle);
 
@@ -125,27 +144,31 @@ void AWorldSwapGameMode::LevelComplete()
 	}
 }
 
-void AWorldSwapGameMode::RestartGame(bool wasGameOver)
+void AWorldSwapGameMode::RestartGame(ERestartReason RestartReason)
 {
-	if (!wasGameOver) {
-		APlayerController* PC = GetPlayerController();
-		if (!PC) return;
+	switch (RestartReason) {
+		case ERestartReason::PlayerDeath: {
+			APlayerController* PC = GetPlayerController();
+			if (!PC) return;
 
-		APawn* Pawn = PC->GetPawn();
-		if (Pawn)
-		{
-			Pawn->Destroy();
+			APawn* Pawn = PC->GetPawn();
+			if (Pawn)
+			{
+				Pawn->Destroy();
+			}
+
+			RestartPlayer(PC); // built-in UE respawn
+			break;
 		}
-
-		RestartPlayer(PC); // built-in UE respawn
-	}
-	else {
-		GetWSGI()->SetLivesCount(3);
-		GetWSGI()->bRestartAfterReload = true;
-		UGameplayStatics::OpenLevel(GetWorld(), FName(GetWorld()->GetMapName()));
-		if (UGameStateSubSystem* SM = GetGameStateSM())
-		{
-			SM->SetGameState(EGameState::Gameplay);
+		case ERestartReason::GameOver: {
+			GetWSGI()->SetLivesCount(StartingLives);
+			GetWSGI()->bRestartAfterReload = true;
+			UGameplayStatics::OpenLevel(GetWorld(), FName(GetWorld()->GetMapName()));
+			if (UGameStateSubSystem* SM = GetGameStateSM())
+			{
+				SM->SetGameState(EGameState::Gameplay);
+			}
+			break;
 		}
 	}
 }
@@ -170,8 +193,6 @@ void AWorldSwapGameMode::BeginPlay()
 
 	InitTimer();
 	InitCollectables();
-	InitUI();
-	InitGameState();
 	StartGame();
 }
 
@@ -198,7 +219,8 @@ void AWorldSwapGameMode::InitCollectables()
 				GetWorld(),
 				ALevelEndpoint::StaticClass()));
 
-	if (LevelEndpointRef) {
+	if (LevelEndpointRef) 
+	{
 		TArray<AActor*> Collectables;
 
 		UGameplayStatics::GetAllActorsOfClass(
@@ -248,40 +270,12 @@ void AWorldSwapGameMode::InitTimer()
 	}
 }
 
-void AWorldSwapGameMode::InitUI()
-{
-	UWorld* World = GetWorld();
-	if (!World)
-		return;
-
-	// Ensure UIManager exists and is initialized
-	if (!GetWSGI()->GetUIManager())
-	{
-		GetWSGI()->CreateUIManager(World);
-	}
-	else
-	{
-		GetWSGI()->GetUIManager()->Initialize(World);
-	}
-}
-
-void AWorldSwapGameMode::InitGameState()
-{
-	if (UGameStateSubSystem* SM = GetGameStateSM())
-	{
-		SM->SetGameState(EGameState::Gameplay);
-	}
-}
-
 void AWorldSwapGameMode::ScheduleNextWorldSwap()
 {
-	const int32 RandomDelay =
+	CurrentWorldSwapDuration =
 		FMath::RandRange(
 			MinWorldSwapTime,
 			MaxWorldSwapTime);
-
-	CurrentWorldSwapDuration =
-		FMath::RandRange(5, 15);
 
 	WorldSwapTimeRemaining =
 		CurrentWorldSwapDuration;

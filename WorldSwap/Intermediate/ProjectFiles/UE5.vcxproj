@@ -77990,6 +77990,18 @@
       <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabActiveWorkflowRegistry.h"/>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAgentsApi.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAgentsApi.h"/>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAssetInstaller.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAssetInstaller.h"/>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAuthentication.cpp">
       <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
       <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
@@ -78008,6 +78020,19 @@
       <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabBrowserApi.h"/>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogClient.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogClient.h"/>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogParser.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogParser.h"/>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogTypes.h"/>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabConsoleCommands.cpp">
       <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
       <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
@@ -78037,6 +78062,18 @@
     </ClCompile>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabSettingsCustomization.h"/>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabSettingsWindow.h"/>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabToolset.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabToolset.h"/>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabToolsetJson.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabToolsetJson.h"/>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabWebLog.cpp">
       <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
       <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
@@ -78101,6 +78138,31 @@
       <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Teds\FabMyFolderIntegration.h"/>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabAgentsApiTest.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabAssetInstallerTest.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabCatalogClientTest.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabCatalogParserTest.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabToolsetJsonTest.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Utilities\AssetUtils.cpp">
       <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_788)</AdditionalIncludeDirectories>
       <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_788)</ForcedIncludeFiles>
@@ -134612,6 +134674,11 @@
       <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Tests\EditorTests\Source\EditorTests\Private\UnrealEd\StaticMeshNaniteMaterialLimitTests.cpp">
+      <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_1421)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_1421)</ForcedIncludeFiles>
+      <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Tests\EditorTests\Source\EditorTests\Private\UnrealEd\StaticMeshOperationsTangentTests.cpp">
       <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories_1421)</AdditionalIncludeDirectories>
       <ForcedIncludeFiles>$(ClCompile_ForcedIncludeFiles_1421)</ForcedIncludeFiles>
       <AdditionalOptions>$(ClCompile_AdditionalOptions)</AdditionalOptions>
@@ -243948,8 +244015,7 @@
     <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvEncode\nvEncode.Build.cs"/>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvEncode\nvEncodeAPI.h"/>
     <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NVAPI.Build.cs"/>
-    <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NVAPI.tps"/>
-    <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NVAPI_vR570.tps"/>
+    <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NVAPI_v615 .tps"/>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NvApiDriverSettings.h"/>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\nvHLSLExtns.h"/>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\nvHLSLExtnsInternal.h"/>

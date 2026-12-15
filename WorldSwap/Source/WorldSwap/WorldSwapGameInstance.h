@@ -17,11 +17,6 @@ class WORLDSWAP_API UWorldSwapGameInstance : public UGameInstance
 public:
     virtual void Init() override;
 
-    UUIManager* GetUIManager() const { return UIManager; }
-
-    UFUNCTION()
-    void CreateUIManager(UWorld* World);
-
     // Restart flag used after OpenLevel
     bool bRestartAfterReload = false;
 
@@ -38,7 +33,7 @@ public:
     void AddToLivesCount();
     void SubtractFromLivesCount();
 
-    int32 GetLivesCount();
+    int32 GetLivesCount() const;
 #pragma endregion 
 
 #pragma region Levels
@@ -58,7 +53,7 @@ public:
     void LoadNextLevel();
 
     UFUNCTION(BlueprintCallable)
-    void LoadLevel(FString LevelName);
+    void LoadLevel(const FName& LevelName);
 
     UFUNCTION(BlueprintCallable)
     void LoadMainMenu();
@@ -68,7 +63,4 @@ private:
     // Called automatically after a map finishes loading
     UFUNCTION()
     void HandleMapLoaded(UWorld* LoadedWorld);
-
-    UPROPERTY()
-    UUIManager* UIManager = nullptr;
 };

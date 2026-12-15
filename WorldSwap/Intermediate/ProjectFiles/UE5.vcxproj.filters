@@ -96433,6 +96433,18 @@
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabActiveWorkflowRegistry.h">
       <Filter>Plugins\Fab\Source\Fab\Private</Filter>
     </ClInclude>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAgentsApi.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAgentsApi.h">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClInclude>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAssetInstaller.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAssetInstaller.h">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClInclude>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabAuthentication.cpp">
       <Filter>Plugins\Fab\Source\Fab\Private</Filter>
     </ClCompile>
@@ -96449,6 +96461,21 @@
       <Filter>Plugins\Fab\Source\Fab\Private</Filter>
     </ClCompile>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabBrowserApi.h">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClInclude>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogClient.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogClient.h">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClInclude>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogParser.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogParser.h">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabCatalogTypes.h">
       <Filter>Plugins\Fab\Source\Fab\Private</Filter>
     </ClInclude>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabConsoleCommands.cpp">
@@ -96476,6 +96503,18 @@
       <Filter>Plugins\Fab\Source\Fab\Private</Filter>
     </ClInclude>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabSettingsWindow.h">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClInclude>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabToolset.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabToolset.h">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClInclude>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabToolsetJson.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private</Filter>
+    </ClCompile>
+    <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabToolsetJson.h">
       <Filter>Plugins\Fab\Source\Fab\Private</Filter>
     </ClInclude>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\FabWebLog.cpp">
@@ -96553,6 +96592,24 @@
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Teds\FabMyFolderIntegration.h">
       <Filter>Plugins\Fab\Source\Fab\Private\Teds</Filter>
     </ClInclude>
+    <Filter Include="Plugins\Fab\Source\Fab\Private\Tests">
+      <UniqueIdentifier>{3B7DBA2D-E15C-32E4-9F63-06999BEC454F}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabAgentsApiTest.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private\Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabAssetInstallerTest.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private\Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabCatalogClientTest.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private\Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabCatalogParserTest.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private\Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Fab\Source\Fab\Private\Tests\FabToolsetJsonTest.cpp">
+      <Filter>Plugins\Fab\Source\Fab\Private\Tests</Filter>
+    </ClCompile>
     <Filter Include="Plugins\Fab\Source\Fab\Private\Utilities">
       <UniqueIdentifier>{FFDF916C-F2B6-37A5-8808-16A5D319629B}</UniqueIdentifier>
     </Filter>
@@ -176555,6 +176612,9 @@
       <Filter>Plugins\Tests\EditorTests\Source\EditorTests\Private\UnrealEd</Filter>
     </ClCompile>
     <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Tests\EditorTests\Source\EditorTests\Private\UnrealEd\StaticMeshNaniteMaterialLimitTests.cpp">
+      <Filter>Plugins\Tests\EditorTests\Source\EditorTests\Private\UnrealEd</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Epic Games\Games\UE_5.8\Engine\Plugins\Tests\EditorTests\Source\EditorTests\Private\UnrealEd\StaticMeshOperationsTangentTests.cpp">
       <Filter>Plugins\Tests\EditorTests\Source\EditorTests\Private\UnrealEd</Filter>
     </ClCompile>
     <Filter Include="Plugins\Tests\EditorTests\Source\EditorTests\Public">
@@ -323686,10 +323746,7 @@
     <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NVAPI.Build.cs">
       <Filter>Source\ThirdParty\NVIDIA\nvapi</Filter>
     </None>
-    <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NVAPI.tps">
-      <Filter>Source\ThirdParty\NVIDIA\nvapi</Filter>
-    </None>
-    <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NVAPI_vR570.tps">
+    <None Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NVAPI_v615 .tps">
       <Filter>Source\ThirdParty\NVIDIA\nvapi</Filter>
     </None>
     <ClInclude Include="D:\Epic Games\Games\UE_5.8\Engine\Source\ThirdParty\NVIDIA\nvapi\NvApiDriverSettings.h">

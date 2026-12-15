@@ -6,51 +6,46 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameStateSubSystem.h"
 
-void UUIManager::Initialize(UWorld* World)
+void UUIManager::Initialize(FSubsystemCollectionBase& Collection)
 {
-    UGameInstance* GI = UGameplayStatics::GetGameInstance(World);
-    if (!GI)
+    Super::Initialize(Collection);
+
+    if (UGameStateSubSystem* SM =
+        GetGameInstance()->GetSubsystem<UGameStateSubSystem>())
     {
-        UE_LOG(LogTemp, Error, TEXT("UIManager::Initialize: No GameInstance"));
-        return;
+        SM->OnGameplayStateChanged.AddDynamic(
+            this,
+            &UUIManager::HandleStateChanged);
+    }
+}
+
+void UUIManager::Deinitialize()
+{
+    Shutdown();
+
+    if (UGameStateSubSystem* SM =
+        GetGameInstance()->GetSubsystem<UGameStateSubSystem>())
+    {
+        SM->OnGameplayStateChanged.RemoveDynamic(
+            this,
+            &UUIManager::HandleStateChanged);
     }
 
-    UGameStateSubSystem* SM = GI->GetSubsystem<UGameStateSubSystem>();
-    if (!SM)
-    {
-        UE_LOG(LogTemp, Error, TEXT("UIManager::Initialize: No GameStateSubSystem"));
-        return;
-    }
-
-    SM->OnGameplayStateChanged.RemoveDynamic(
-        this,
-        &UUIManager::HandleStateChanged);
-
-    SM->OnGameplayStateChanged.AddDynamic(
-        this,
-        &UUIManager::HandleStateChanged);
-
-    // Force sync with current state
-    HandleStateChanged(SM->GetState());
+    Super::Deinitialize();
 }
 
 void UUIManager::Shutdown()
 {
     if (CurrentWidget)
     {
-        UE_LOG(
-            LogTemp,
-            Warning,
-            TEXT("Removing widget: %s"),
-            *GetNameSafe(CurrentWidget));
-
         CurrentWidget->RemoveFromParent();
         CurrentWidget = nullptr;
     }
 
     if (UWorld* World = GetWorld())
     {
-        World->GetTimerManager().ClearAllTimersForObject(this);
+        World->GetTimerManager()
+            .ClearAllTimersForObject(this);
     }
 }
 
@@ -72,6 +67,26 @@ void UUIManager::HandleStateChanged(EGameState NewState)
     }
 
     World->GetTimerManager().SetTimerForNextTick(this, &UUIManager::ProcessStateChange);
+}
+
+void UUIManager::InitialiseForWorld(UWorld* World)
+{
+    if (!World)
+    {
+        return;
+    }
+
+    CachedPC =
+        UGameplayStatics::GetPlayerController(
+            World,
+            0);
+
+    if (UGameStateSubSystem* SM =
+        GetGameInstance()->GetSubsystem<UGameStateSubSystem>())
+    {
+        HandleStateChanged(
+            SM->GetState());
+    }
 }
 
 static void ReplaceWidget(UUserWidget*& CurrentWidget, const TCHAR* Path, UWorld* World)
@@ -182,14 +197,4 @@ void UUIManager::ProcessStateChange()
         SetUIOnlyMode();
         break;
     }
-}
-
-UWorld* UUIManager::GetWorld() const
-{
-    if (const UObject* Outer = GetOuter())
-    {
-        return Outer->GetWorld();
-    }
-
-    return nullptr;
 }

@@ -2,9 +2,9 @@
 
 #include "WorldSwapGameInstance.h"
 #include "GameStateSubSystem.h"
+#include "UIManager.h"
 #include "WorldSwapGameMode.h"
 #include "Kismet/GameplayStatics.h"
-#include "UIManager.h"
 
 void UWorldSwapGameInstance::Init()
 {
@@ -25,19 +25,12 @@ void UWorldSwapGameInstance::Init()
             TEXT("Stored Level = %s"),
             *Level.ToString());
     }
-}
 
-void UWorldSwapGameInstance::CreateUIManager(UWorld* World)
-{
-    if (!UIManager)
-    {
-        UIManager = NewObject<UUIManager>(this);
-    }
+    FCoreUObjectDelegates::PostLoadMapWithWorld.RemoveAll(this);
 
-    if (UIManager)
-    {
-        UIManager->Initialize(World);
-    }
+    FCoreUObjectDelegates::PostLoadMapWithWorld.AddUObject(
+        this,
+        &UWorldSwapGameInstance::HandleMapLoaded);
 }
 
 void UWorldSwapGameInstance::SetLivesCount(int32 LivesCountToSet)
@@ -55,7 +48,7 @@ void UWorldSwapGameInstance::SubtractFromLivesCount()
     LivesCount = FMath::Max(0, LivesCount - 1);
 }
 
-int32 UWorldSwapGameInstance::GetLivesCount()
+int32 UWorldSwapGameInstance::GetLivesCount() const
 {
     return LivesCount;
 }
@@ -80,37 +73,39 @@ void UWorldSwapGameInstance::LoadNextLevel()
         return;
     }
 
-    LoadLevel(Levels[NextIndex].ToString());
+    LoadLevel(Levels[NextIndex]);
 }
 
-void UWorldSwapGameInstance::LoadLevel(FString LevelName)
+void UWorldSwapGameInstance::LoadLevel(const FName& LevelName)
 {
     UE_LOG(LogTemp, Warning,
         TEXT("LoadLevel: %s"),
-        *LevelName);
+        *LevelName.ToString());
 
     CurrentLevelIndex =
-        Levels.IndexOfByKey(FName(*LevelName));
+        Levels.IndexOfByKey(LevelName);
 
     UE_LOG(LogTemp, Warning,
         TEXT("CurrentLevelIndex set to %d"),
         CurrentLevelIndex);
 
-    if (UIManager)
+    if (UUIManager* UI =
+        GetSubsystem<UUIManager>())
     {
-        UIManager->Shutdown();
+        UI->Shutdown();
     }
 
     UGameplayStatics::OpenLevel(
         GetWorld(),
-        FName(*LevelName));
+        LevelName);
 }
 
 void UWorldSwapGameInstance::LoadMainMenu()
 {
-    if (UIManager)
+    if (UUIManager* UI =
+        GetSubsystem<UUIManager>())
     {
-        UIManager->Shutdown();
+        UI->Shutdown();
     }
 
     UGameplayStatics::OpenLevel(
@@ -143,13 +138,10 @@ void UWorldSwapGameInstance::HandleMapLoaded(UWorld* LoadedWorld)
         *CurrentMapName.ToString(),
         CurrentLevelIndex);
 
-    if (!UIManager)
+    if (UUIManager* UI =
+        GetSubsystem<UUIManager>())
     {
-        CreateUIManager(LoadedWorld);
-    }
-    else
-    {
-        UIManager->Initialize(LoadedWorld);
+        UI->InitialiseForWorld(LoadedWorld);
     }
 
     if (bRestartAfterReload)
