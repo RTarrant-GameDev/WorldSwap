@@ -269,6 +269,7 @@
       <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ClInclude Include="..\..\Source\WorldSwap\GameStateSubSystem.h"/>
+    <ClInclude Include="..\..\Source\WorldSwap\GameStateTypes.h"/>
     <ClCompile Include="..\..\Source\WorldSwap\GameplayAbilityBase.cpp">
       <AdditionalIncludeDirectories>$(ClCompile_AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>

@@ -2,6 +2,8 @@
 
 
 #include "FallBoundary.h"
+#include "Components/BoxComponent.h"
+#include "WorldSwapGameMode.h"
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values

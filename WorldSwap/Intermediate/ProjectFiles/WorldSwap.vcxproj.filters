@@ -52,6 +52,9 @@
     <ClInclude Include="..\..\Source\WorldSwap\GameStateSubSystem.h">
       <Filter>Source\WorldSwap</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\Source\WorldSwap\GameStateTypes.h">
+      <Filter>Source\WorldSwap</Filter>
+    </ClInclude>
     <ClCompile Include="..\..\Source\WorldSwap\GameplayAbilityBase.cpp">
       <Filter>Source\WorldSwap</Filter>
     </ClCompile>

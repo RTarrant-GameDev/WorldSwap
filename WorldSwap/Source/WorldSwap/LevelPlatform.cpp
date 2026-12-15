@@ -2,6 +2,8 @@
 
 
 #include "LevelPlatform.h"
+#include "LevelPlatform_MovementComponent.h"
+#include "WorldSwapGameMode.h"
 #include "Kismet/GameplayStatics.h"
 
 // Sets default values

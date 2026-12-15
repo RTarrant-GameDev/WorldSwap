@@ -4,11 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "LevelPlatform_MovementComponent.h"
-#include "WorldSwapGameMode.h"
 #include "LevelPlatform.generated.h"
 
 class ULevelPlatform_MovementComponent;
+class UMaterialInterface;
+class UStaticMeshComponent;
+class AWorldSwapGameMode;
 
 UCLASS()
 class WORLDSWAP_API ALevelPlatform : public AActor

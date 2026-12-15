@@ -4,11 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
-#include "GameStateSubSystem.h"
+#include "GameStateTypes.h"
 #include "UIManager.generated.h"
 
 class UUserWidget;
-class UGameStateSubSystem;
 
 UCLASS(BlueprintType, Blueprintable)
 class WORLDSWAP_API UUIManager : public UGameInstanceSubsystem

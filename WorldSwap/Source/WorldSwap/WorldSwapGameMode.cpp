@@ -2,6 +2,8 @@
 
 #include "WorldSwapGameMode.h"
 #include "WorldSwapGameInstance.h"
+#include "TimerObject.h"
+#include "LevelEndpoint.h"
 #include "LevelCollectable.h"
 #include "UIManager.h"
 #include "GameStateSubSystem.h"

@@ -2,19 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/GameInstanceSubsystem.h"
+#include "GameStateTypes.h"
 #include "GameStateSubSystem.generated.h"
-
-UENUM(BlueprintType)
-enum class EGameState : uint8
-{
-    Default,
-    Start,
-    Gameplay,
-    Pause,
-    GameOver,
-    LevelComplete,
-    LevelSelection
-};
 
 // -------------------------------
 // ADD THESE — they were missing

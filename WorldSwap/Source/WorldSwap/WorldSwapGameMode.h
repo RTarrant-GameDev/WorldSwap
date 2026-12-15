@@ -3,10 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "TimerObject.h"
 #include "GameFramework/GameModeBase.h"
-#include "LevelEndpoint.h"
 #include "WorldSwapGameMode.generated.h"
+
+class ALevelEndpoint;
+class ATimerObject;
 
 UENUM(BlueprintType)
 enum class ERestartReason : uint8

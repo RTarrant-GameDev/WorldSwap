@@ -3,10 +3,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Components/BoxComponent.h"
-#include "WorldSwapGameMode.h"
 #include "GameFramework/Actor.h"
 #include "FallBoundary.generated.h"
+
+class UBoxComponent;
 
 UCLASS()
 class WORLDSWAP_API AFallBoundary : public AActor
@@ -18,7 +18,7 @@ public:
 	AFallBoundary();
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	class UBoxComponent* BoxComponent;
+	UBoxComponent* BoxComponent;
 
 	UPROPERTY()
 	bool bHasTriggered = false;
