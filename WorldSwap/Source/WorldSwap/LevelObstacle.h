@@ -17,7 +17,7 @@ public:
 	ALevelObstacle();
 
 	UPROPERTY(VisibleAnywhere, Category = "Mesh") //This adds it so you can see it in Blueprints
-	UStaticMeshComponent* StaticMeshComponent;
+	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
 
 protected:
 	// Called when the game starts or when spawned

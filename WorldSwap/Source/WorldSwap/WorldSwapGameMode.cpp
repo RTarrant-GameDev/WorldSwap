@@ -1,11 +1,11 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "WorldSwapGameMode.h"
+#include "WorldSwap.h"
 #include "WorldSwapGameInstance.h"
 #include "TimerObject.h"
 #include "LevelEndpoint.h"
 #include "LevelCollectable.h"
-#include "UIManager.h"
 #include "GameStateSubSystem.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -140,10 +140,6 @@ void AWorldSwapGameMode::LevelComplete()
 	{
 		SM->SetGameState(EGameState::LevelComplete);
 	}
-
-	if (GEngine) {
-		GEngine->AddOnScreenDebugMessage(-1, 25.0f, FColor::Blue, TEXT("Level completed!"));
-	}
 }
 
 void AWorldSwapGameMode::RestartGame(ERestartReason RestartReason)
@@ -188,10 +184,6 @@ void AWorldSwapGameMode::InitGame(const FString& MapName, const FString& Options
 void AWorldSwapGameMode::BeginPlay()
 {
 	Super::BeginPlay();
-
-	UE_LOG(LogTemp, Warning,
-		TEXT("MAP = %s"),
-		*GetWorld()->GetMapName());
 
 	InitTimer();
 	InitCollectables();
@@ -255,21 +247,11 @@ void AWorldSwapGameMode::InitCollectables()
 			}
 		}
 	}
-
-	UE_LOG(
-		LogTemp,
-		Warning,
-		TEXT("Total keys required: %d"),
-		TotalCollectablesRequired);
 }
 
 void AWorldSwapGameMode::InitTimer()
 {
 	TimerRef = Cast<ATimerObject>(UGameplayStatics::GetActorOfClass(this, ATimerObject::StaticClass()));
-	if (!TimerRef)
-	{
-		UE_LOG(LogTemp, Error, TEXT("TimerRef is NULL in BeginPlay!"));
-	}
 }
 
 void AWorldSwapGameMode::ScheduleNextWorldSwap()

@@ -17,7 +17,7 @@ public:
 	ALevelEndpoint();
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	class UBoxComponent* BoxComponent;
+	TObjectPtr<UBoxComponent> BoxComponent;
 
 	bool bIsActive = false;
 

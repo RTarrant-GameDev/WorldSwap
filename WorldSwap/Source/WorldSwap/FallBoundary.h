@@ -18,10 +18,7 @@ public:
 	AFallBoundary();
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	UBoxComponent* BoxComponent;
-
-	UPROPERTY()
-	bool bHasTriggered = false;
+	TObjectPtr<UBoxComponent> BoxComponent;
 
 protected:
 	// Called when the game starts or when spawned

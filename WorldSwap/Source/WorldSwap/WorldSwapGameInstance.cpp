@@ -1,6 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "WorldSwapGameInstance.h"
+#include "WorldSwap.h"
 #include "GameStateSubSystem.h"
 #include "UIManager.h"
 #include "WorldSwapGameMode.h"
@@ -18,13 +19,6 @@ void UWorldSwapGameInstance::Init()
         TEXT("Level5"),
         TEXT("Level6")
     };
-
-    for (const FName& Level : Levels)
-    {
-        UE_LOG(LogTemp, Warning,
-            TEXT("Stored Level = %s"),
-            *Level.ToString());
-    }
 
     FCoreUObjectDelegates::PostLoadMapWithWorld.RemoveAll(this);
 
@@ -78,16 +72,8 @@ void UWorldSwapGameInstance::LoadNextLevel()
 
 void UWorldSwapGameInstance::LoadLevel(const FName& LevelName)
 {
-    UE_LOG(LogTemp, Warning,
-        TEXT("LoadLevel: %s"),
-        *LevelName.ToString());
-
     CurrentLevelIndex =
         Levels.IndexOfByKey(LevelName);
-
-    UE_LOG(LogTemp, Warning,
-        TEXT("CurrentLevelIndex set to %d"),
-        CurrentLevelIndex);
 
     if (UUIManager* UI =
         GetSubsystem<UUIManager>())
@@ -116,9 +102,6 @@ void UWorldSwapGameInstance::LoadMainMenu()
 
 void UWorldSwapGameInstance::HandleMapLoaded(UWorld* LoadedWorld)
 {
-    UE_LOG(LogTemp, Warning,
-        TEXT("HandleMapLoaded Called"));
-
     if (!LoadedWorld)
     {
         return;
@@ -132,11 +115,6 @@ void UWorldSwapGameInstance::HandleMapLoaded(UWorld* LoadedWorld)
 
     CurrentLevelIndex =
         Levels.IndexOfByKey(CurrentMapName);
-
-    UE_LOG(LogTemp, Warning,
-        TEXT("Loaded Level: %s (Index %d)"),
-        *CurrentMapName.ToString(),
-        CurrentLevelIndex);
 
     if (UUIManager* UI =
         GetSubsystem<UUIManager>())

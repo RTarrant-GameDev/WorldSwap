@@ -2,6 +2,7 @@
 
 
 #include "UIManager.h"
+#include "WorldSwap.h"
 #include "Blueprint/UserWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameStateSubSystem.h"
@@ -53,16 +54,9 @@ void UUIManager::HandleStateChanged(EGameState NewState)
 {
     PendingState = NewState;
 
-    UE_LOG(
-        LogTemp,
-        Warning,
-        TEXT("State Changed: %d"),
-        (int32)NewState);
-
     UWorld* World = GetWorld();
     if (!World)
     {
-        UE_LOG(LogTemp, Error, TEXT("HandleStateChanged: World invalid"));
         return;
     }
 
@@ -89,7 +83,7 @@ void UUIManager::InitialiseForWorld(UWorld* World)
     }
 }
 
-static void ReplaceWidget(UUserWidget*& CurrentWidget, const TCHAR* Path, UWorld* World)
+static void ReplaceWidget(TObjectPtr<UUserWidget>& CurrentWidget, const TCHAR* Path, UWorld* World)
 {
     if (CurrentWidget)
     {
@@ -166,7 +160,7 @@ void UUIManager::ProcessStateChange()
     UWorld* World = GetWorld();
     if (!World)
     {
-        UE_LOG(LogTemp, Error, TEXT("ProcessStateChange: World invalid"));
+        UE_LOG(LogWorldSwap, Error, TEXT("ProcessStateChange: World invalid"));
         return;
     }
 

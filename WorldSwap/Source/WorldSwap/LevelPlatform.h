@@ -24,16 +24,16 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category ="Platform Movement")
-	ULevelPlatform_MovementComponent* PlatformMovementComponent;
+	TObjectPtr<ULevelPlatform_MovementComponent> PlatformMovementComponent;
 
 	UPROPERTY(VisibleAnywhere, Category = "Mesh") //This adds it so you can see it in Blueprints
-	UStaticMeshComponent* StaticMeshComponent;
+	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
 
 	UPROPERTY(EditAnywhere, Category = "Materials") //This adds it so you can see it in Blueprints
-	UMaterialInterface* ActiveMaterial;
+	TObjectPtr<UMaterialInterface> ActiveMaterial;
 
 	UPROPERTY(EditAnywhere, Category = "Materials") //This adds it so you can see it in Blueprints
-	UMaterialInterface* InactiveMaterial;
+	TObjectPtr<UMaterialInterface> InactiveMaterial;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WorldSwap")
 	int32 worldSwapNum; // Will always be set to either 0 (for WorldSwap State 1) or 1 (for WorldSwap State 2)
@@ -45,5 +45,6 @@ protected:
 	bool DoesWorldSwapNumMatch();
 
 protected:
-	AWorldSwapGameMode* GameMode;
+	UPROPERTY()
+	TObjectPtr<AWorldSwapGameMode> GameMode;
 };

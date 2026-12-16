@@ -40,7 +40,7 @@ private:
     void SetGameOnlyMode();
 
     UPROPERTY()
-    UUserWidget* CurrentWidget = nullptr;
+    TObjectPtr<UUserWidget> CurrentWidget = nullptr;
 
     UPROPERTY()
     TObjectPtr<APlayerController> CachedPC;

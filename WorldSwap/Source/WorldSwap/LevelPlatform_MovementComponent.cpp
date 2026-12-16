@@ -29,11 +29,11 @@ void ULevelPlatform_MovementComponent::TickComponent(float DeltaTime, ELevelTick
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
-	if (PlatformMoves) {
+	if (bPlatformMoves) {
 		MovePlatform(DeltaTime);
 	} 
 
-	if (PlatformRotates) {
+	if (bPlatformRotates) {
 		RotatePlatform(DeltaTime);
 	}
 }
@@ -41,8 +41,8 @@ void ULevelPlatform_MovementComponent::TickComponent(float DeltaTime, ELevelTick
 void ULevelPlatform_MovementComponent::MovePlatform(float deltaTime)
 {
 	if (ShouldPlatformReturn()) {
-		FVector MoveDirction = PlatformVelocity.GetSafeNormal();
-		StartingLocation = StartingLocation + MoveDirction * MoveDistance;
+		FVector MoveDirection = PlatformVelocity.GetSafeNormal();
+		StartingLocation = StartingLocation + MoveDirection * MoveDistance;
 		GetOwner()->SetActorLocation(StartingLocation);
 		PlatformVelocity = -PlatformVelocity;
 	}

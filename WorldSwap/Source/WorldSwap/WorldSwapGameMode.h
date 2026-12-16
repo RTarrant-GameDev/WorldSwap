@@ -128,7 +128,4 @@ private:
 	float WorldSwapTimeRemaining = 0.f;
 
 	FTimerHandle WorldSwapTimerHandle;
-
-	FTimerHandle WorldSwapUITickHandle;
-
 };

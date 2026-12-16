@@ -20,9 +20,6 @@ public:
     // Restart flag used after OpenLevel
     bool bRestartAfterReload = false;
 
-    // Used by InitGame flow
-    bool bHasInitializedFirstTimeSetup = false;
-
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Lives")
     int32 LivesCount; //Set to 3 by default
 

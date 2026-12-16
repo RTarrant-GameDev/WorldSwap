@@ -26,10 +26,10 @@ public:
 
 private:
 	UPROPERTY(EditAnywhere, Category = "Moving")
-	bool PlatformMoves;
+	bool bPlatformMoves;
 
 	UPROPERTY(EditAnywhere, Category = "Rotation")
-	bool PlatformRotates;
+	bool bPlatformRotates;
 
 	UPROPERTY(EditAnywhere, Category = "Moving")
 	FVector PlatformVelocity;
