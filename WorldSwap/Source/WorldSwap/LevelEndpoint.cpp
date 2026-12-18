@@ -53,7 +53,11 @@ void ALevelEndpoint::Tick(float DeltaTime)
 
 void ALevelEndpoint::Collide()
 {
-	Cast<AWorldSwapGameMode>(UGameplayStatics::GetGameMode(GetWorld()))->LevelComplete();
+	if (UWorld* World = GetWorld()) {
+		if (AWorldSwapGameMode* GameMode = Cast<AWorldSwapGameMode>(UGameplayStatics::GetGameMode(World))) {
+			GameMode->LevelComplete();
+		}
+	}
 
 }
 
@@ -61,9 +65,11 @@ void ALevelEndpoint::SetActive(bool bActive)
 {
 	bIsActive = bActive;
 
-	BoxComponent->SetCollisionEnabled(
-		bActive ?
-		ECollisionEnabled::QueryOnly :
-		ECollisionEnabled::NoCollision);
+	if (BoxComponent) {
+		BoxComponent->SetCollisionEnabled(
+			bActive ?
+			ECollisionEnabled::QueryOnly :
+			ECollisionEnabled::NoCollision);
+	}
 }
 

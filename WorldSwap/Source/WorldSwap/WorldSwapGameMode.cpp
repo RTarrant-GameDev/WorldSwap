@@ -17,30 +17,39 @@ AWorldSwapGameMode::AWorldSwapGameMode()
 void AWorldSwapGameMode::HandlePlayerDeath()
 {
 	SubtractFromLivesCount();
-
-	if (GetWSGI()->GetLivesCount() <= 0)
-	{
-		GameOver();
-	}
-	else
-	{
-		RestartGame(ERestartReason::PlayerDeath);
+	if (UWorldSwapGameInstance* GI = GetWSGI()) {
+		if (GI->GetLivesCount() <= 0)
+		{
+			GameOver();
+		}
+		else
+		{
+			RestartGame(ERestartReason::PlayerDeath);
+		}
 	}
 }
 
 void AWorldSwapGameMode::AddToLivesCount()
 {
-	GetWSGI()->AddToLivesCount();
+	if (UWorldSwapGameInstance* GI = GetWSGI()) {
+		GI->AddToLivesCount();
+	}
 }
 
 void AWorldSwapGameMode::SubtractFromLivesCount()
 {
-	GetWSGI()->SubtractFromLivesCount();
+	if (UWorldSwapGameInstance* GI = GetWSGI()) {
+		GI->SubtractFromLivesCount();
+	}
 }
 
 int32 AWorldSwapGameMode::GetLivesCount() const
 {
-	return GetWSGI()->GetLivesCount();
+	if (UWorldSwapGameInstance* GI = GetWSGI()) {
+		return GI->GetLivesCount();
+	}
+
+	return 0;
 }
 
 void AWorldSwapGameMode::SetWorldSwapState(int32 swapState)
@@ -57,57 +66,67 @@ int32 AWorldSwapGameMode::GetWorldSwapState() const
 
 void AWorldSwapGameMode::StartGame()
 {
-	if (TimerRef)
+	if (TimerRef.IsValid())
 	{
 		TimerRef->StartTimer();
 	}
 
 	ScheduleNextWorldSwap();
 
-	GetWSGI()->SetLivesCount(StartingLives); // Reset lives ONLY here
-	if (UGameStateSubSystem* SM = GetGameStateSM())
-	{
-		SM->SetGameState(EGameState::Gameplay);
+	if (UWorldSwapGameInstance* GI = GetWSGI()){ 
+		GI->SetLivesCount(StartingLives); // Reset lives ONLY here
+		if (UGameStateSubSystem* SM = GetGameStateSM())
+		{
+			SM->SetGameState(EGameState::Gameplay);
+		}
 	}
 }
 
 void AWorldSwapGameMode::PauseGame()
 {
-	if (TimerRef)
+	if (TimerRef.IsValid())
 	{
 		TimerRef->PauseTimer();
 	}
 
-	GetWorld()->GetTimerManager().PauseTimer(
-		WorldSwapTimerHandle);
+	if (UWorld* World = GetWorld()) {
+		World->GetTimerManager().PauseTimer(
+			WorldSwapTimerHandle);
 
-	if (UGameStateSubSystem* SM = GetGameStateSM())
-	{
-		SM->SetGameState(EGameState::Pause);
+		if (UGameStateSubSystem* SM = GetGameStateSM())
+		{
+			SM->SetGameState(EGameState::Pause);
+		}
 	}
 }
 
 void AWorldSwapGameMode::ResumeGame()
 {
-	if (TimerRef)
+	if (TimerRef.IsValid())
 	{
 		TimerRef->UnpauseTimer();
 	}
 
-	GetWorld()->GetTimerManager().UnPauseTimer(
-		WorldSwapTimerHandle);
-	if (UGameStateSubSystem* SM = GetGameStateSM())
-	{
-		SM->SetGameState(EGameState::Gameplay);
+	if (UWorld* World = GetWorld()) {
+		World->GetTimerManager().UnPauseTimer(
+			WorldSwapTimerHandle);
+		if (UGameStateSubSystem* SM = GetGameStateSM())
+		{
+			SM->SetGameState(EGameState::Gameplay);
+		}
 	}
 }
 
 void AWorldSwapGameMode::ReturnToMainMenu()
 {
-	GetWorld()->GetTimerManager().ClearTimer(
-		WorldSwapTimerHandle);
+	if (UWorld* World = GetWorld()) {
+		World->GetTimerManager().ClearTimer(
+			WorldSwapTimerHandle);
 
-	GetWSGI()->LoadMainMenu();
+		if (UWorldSwapGameInstance* GI = GetWSGI()) {
+			GI->LoadMainMenu();
+		}
+	}
 }
 
 void AWorldSwapGameMode::GameOver()
@@ -117,24 +136,28 @@ void AWorldSwapGameMode::GameOver()
 		SM->SetGameState(EGameState::GameOver);
 	}
 	
-	if (TimerRef)
+	if (TimerRef.IsValid())
 	{
 		TimerRef->ResetTimer();
 	}
 
-	GetWorld()->GetTimerManager().ClearTimer(
-		WorldSwapTimerHandle);
+	if (UWorld* World = GetWorld()) {
+		World->GetTimerManager().ClearTimer(
+			WorldSwapTimerHandle);
+	}
 }
 
 void AWorldSwapGameMode::LevelComplete()
 {
-	if (TimerRef)
+	if (TimerRef.IsValid())
 	{
 		TimerRef->ResetTimer();
 	}
 
-	GetWorld()->GetTimerManager().ClearTimer(
-		WorldSwapTimerHandle);
+	if (UWorld* World = GetWorld()) {
+		World->GetTimerManager().ClearTimer(
+			WorldSwapTimerHandle);
+	}
 
 	if (UGameStateSubSystem* SM = GetGameStateSM())
 	{
@@ -146,25 +169,24 @@ void AWorldSwapGameMode::RestartGame(ERestartReason RestartReason)
 {
 	switch (RestartReason) {
 		case ERestartReason::PlayerDeath: {
-			APlayerController* PC = GetPlayerController();
-			if (!PC) return;
+			if (APlayerController* PC = GetPlayerController()) {
 
-			APawn* Pawn = PC->GetPawn();
-			if (Pawn)
-			{
-				Pawn->Destroy();
+				APawn* Pawn = PC->GetPawn();
+				if (Pawn)
+				{
+					Pawn->Destroy();
+				}
+
+				RestartPlayer(PC); // built-in UE respawn
 			}
-
-			RestartPlayer(PC); // built-in UE respawn
 			break;
 		}
+
 		case ERestartReason::GameOver: {
-			GetWSGI()->SetLivesCount(StartingLives);
-			GetWSGI()->bRestartAfterReload = true;
-			UGameplayStatics::OpenLevel(GetWorld(), FName(GetWorld()->GetMapName()));
-			if (UGameStateSubSystem* SM = GetGameStateSM())
-			{
-				SM->SetGameState(EGameState::Gameplay);
+			if (UWorldSwapGameInstance* GI = GetWSGI()) {
+				GI->SetLivesCount(StartingLives);
+				GI->bRestartAfterReload = true;
+				GI->ReloadCurrentLevel();
 			}
 			break;
 		}
@@ -213,37 +235,40 @@ void AWorldSwapGameMode::InitCollectables()
 				GetWorld(),
 				ALevelEndpoint::StaticClass()));
 
-	if (LevelEndpointRef) 
+	if (LevelEndpointRef.IsValid())
 	{
 		TArray<AActor*> Collectables;
 
-		UGameplayStatics::GetAllActorsOfClass(
-			GetWorld(),
-			ALevelCollectable::StaticClass(),
-			Collectables);
+		if (UWorld* World = GetWorld()) {
 
-		for (AActor* Actor : Collectables)
-		{
-			ALevelCollectable* Collectable = Cast<ALevelCollectable>(Actor);
+			UGameplayStatics::GetAllActorsOfClass(
+				World,
+				ALevelCollectable::StaticClass(),
+				Collectables);
 
-			if (!Collectable)
+			for (AActor* Actor : Collectables)
 			{
-				continue;
+				ALevelCollectable* Collectable = Cast<ALevelCollectable>(Actor);
+
+				if (!Collectable)
+				{
+					continue;
+				}
+
+				if (Collectable->CollectableType == ECollectableType::Key)
+				{
+					TotalCollectablesRequired++;
+				}
 			}
 
-			if (Collectable->CollectableType == ECollectableType::Key)
-			{
-				TotalCollectablesRequired++;
-			}
-		}
+			CurrentCollectablesCollected = 0;
 
-		CurrentCollectablesCollected = 0;
-
-		if (TotalCollectablesRequired == 0)
-		{
-			if (LevelEndpointRef)
+			if (TotalCollectablesRequired == 0)
 			{
-				LevelEndpointRef->SetActive(true);
+				if (LevelEndpointRef.IsValid())
+				{
+					LevelEndpointRef->SetActive(true);
+				}
 			}
 		}
 	}
@@ -264,12 +289,14 @@ void AWorldSwapGameMode::ScheduleNextWorldSwap()
 	WorldSwapTimeRemaining =
 		CurrentWorldSwapDuration;
 
-	GetWorld()->GetTimerManager().SetTimer(
-		WorldSwapTimerHandle,
-		this,
-		&AWorldSwapGameMode::HandleWorldSwapTimerExpired,
-		CurrentWorldSwapDuration,
-		false);
+	if (UWorld* World = GetWorld()) {
+		World->GetTimerManager().SetTimer(
+			WorldSwapTimerHandle,
+			this,
+			&AWorldSwapGameMode::HandleWorldSwapTimerExpired,
+			CurrentWorldSwapDuration,
+			false);
+	}
 }
 
 void AWorldSwapGameMode::HandleWorldSwapTimerExpired()
@@ -286,28 +313,29 @@ void AWorldSwapGameMode::HandleWorldSwapTimerExpired()
 
 void AWorldSwapGameMode::UpdateWorldSwapCountdown()
 {
-	WorldSwapTimeRemaining =
-		GetWorld()->GetTimerManager().GetTimerRemaining(
-			WorldSwapTimerHandle);
+	if (UWorld* World = GetWorld()) {
+		WorldSwapTimeRemaining =
+			World->GetTimerManager().GetTimerRemaining(
+				WorldSwapTimerHandle);
 
-	if (WorldSwapTimeRemaining < 0.f)
-	{
-		WorldSwapTimeRemaining = 0.f;
+		if (WorldSwapTimeRemaining < 0.f)
+		{
+			WorldSwapTimeRemaining = 0.f;
+		}
 	}
 }
 
 int32 AWorldSwapGameMode::GetWorldSwapTimeRemaining() const
 {
-	if (!GetWorld())
-	{
-		return 0;
-	}
-
+	if (UWorld* World = GetWorld()) {
 	const float Remaining =
-		GetWorld()->GetTimerManager().GetTimerRemaining(
+		World->GetTimerManager().GetTimerRemaining(
 			WorldSwapTimerHandle);
 
-	return FMath::Max(0, FMath::CeilToInt(Remaining));
+		return FMath::Max(0, FMath::CeilToInt(Remaining));
+	}
+	
+	return 0;
 }
 
 float AWorldSwapGameMode::GetWorldSwapDuration() const
@@ -317,8 +345,10 @@ float AWorldSwapGameMode::GetWorldSwapDuration() const
 
 void AWorldSwapGameMode::ResetWorldSwapTimer()
 {
-	GetWorld()->GetTimerManager().ClearTimer(
-		WorldSwapTimerHandle);
+	if (UWorld* World = GetWorld()) {
+		World->GetTimerManager().ClearTimer(
+			WorldSwapTimerHandle);
+	}
 
 	ScheduleNextWorldSwap();
 }
@@ -329,7 +359,7 @@ void AWorldSwapGameMode::CollectablePickedUp()
 
 	if (CurrentCollectablesCollected >= TotalCollectablesRequired)
 	{
-		if (LevelEndpointRef)
+		if (LevelEndpointRef.IsValid())
 		{
 			LevelEndpointRef->SetActive(true);
 		}
@@ -340,5 +370,7 @@ void AWorldSwapGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	Super::EndPlay(EndPlayReason);
 
-	GetWorldTimerManager().ClearAllTimersForObject(this);
+	if (UWorld* World = GetWorld()) {
+		World->GetTimerManager().ClearAllTimersForObject(this);
+	}
 }

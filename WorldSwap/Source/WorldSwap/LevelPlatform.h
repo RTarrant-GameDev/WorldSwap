@@ -46,5 +46,5 @@ protected:
 
 protected:
 	UPROPERTY()
-	TObjectPtr<AWorldSwapGameMode> GameMode;
+	TWeakObjectPtr<AWorldSwapGameMode> GameMode;
 };

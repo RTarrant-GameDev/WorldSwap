@@ -21,18 +21,28 @@ void ALevelPlatform::BeginPlay()
 {
 	Super::BeginPlay();
 
-	GameMode = Cast<AWorldSwapGameMode>(UGameplayStatics::GetGameMode(GetWorld()));
+	if (UWorld* World = GetWorld()) {
+		GameMode = Cast<AWorldSwapGameMode>(UGameplayStatics::GetGameMode(World));
+	}
 }
 
 bool ALevelPlatform::DoesWorldSwapNumMatch()
 {
-	return worldSwapNum == GameMode->GetWorldSwapState();
+	if (GameMode.IsValid()) {
+		return worldSwapNum == GameMode->GetWorldSwapState();
+	}
+
+	return false;
 }
 
 // Called every frame
 void ALevelPlatform::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (!GameMode.IsValid() || !StaticMeshComponent) {
+		return;
+	}
 
 	if (DoesWorldSwapNumMatch() == true) {
 		StaticMeshComponent->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);

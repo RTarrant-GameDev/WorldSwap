@@ -10,13 +10,15 @@
 void UUIManager::Initialize(FSubsystemCollectionBase& Collection)
 {
     Super::Initialize(Collection);
-
-    if (UGameStateSubSystem* SM =
-        GetGameInstance()->GetSubsystem<UGameStateSubSystem>())
+    if (UGameInstance* GI = GetGameInstance())
     {
-        SM->OnGameplayStateChanged.AddDynamic(
-            this,
-            &UUIManager::HandleStateChanged);
+        if (UGameStateSubSystem* SM =
+            GI->GetSubsystem<UGameStateSubSystem>())
+        {
+            SM->OnGameplayStateChanged.AddDynamic(
+                this,
+                &UUIManager::HandleStateChanged);
+        }
     }
 }
 
@@ -24,12 +26,15 @@ void UUIManager::Deinitialize()
 {
     Shutdown();
 
-    if (UGameStateSubSystem* SM =
-        GetGameInstance()->GetSubsystem<UGameStateSubSystem>())
+    if (UGameInstance* GI = GetGameInstance())
     {
-        SM->OnGameplayStateChanged.RemoveDynamic(
-            this,
-            &UUIManager::HandleStateChanged);
+        if (UGameStateSubSystem* SM =
+            GI->GetSubsystem<UGameStateSubSystem>())
+        {
+            SM->OnGameplayStateChanged.RemoveDynamic(
+                this,
+                &UUIManager::HandleStateChanged);
+        }
     }
 
     Super::Deinitialize();
@@ -53,14 +58,10 @@ void UUIManager::Shutdown()
 void UUIManager::HandleStateChanged(EGameState NewState)
 {
     PendingState = NewState;
-
-    UWorld* World = GetWorld();
-    if (!World)
+    if (UWorld* World = GetWorld())
     {
-        return;
+        World->GetTimerManager().SetTimerForNextTick(this, &UUIManager::ProcessStateChange);
     }
-
-    World->GetTimerManager().SetTimerForNextTick(this, &UUIManager::ProcessStateChange);
 }
 
 void UUIManager::InitialiseForWorld(UWorld* World)
@@ -75,11 +76,14 @@ void UUIManager::InitialiseForWorld(UWorld* World)
             World,
             0);
 
-    if (UGameStateSubSystem* SM =
-        GetGameInstance()->GetSubsystem<UGameStateSubSystem>())
+    if (UGameInstance* GI = GetGameInstance())
     {
-        HandleStateChanged(
-            SM->GetState());
+        if (UGameStateSubSystem* SM =
+            GI->GetSubsystem<UGameStateSubSystem>())
+        {
+            HandleStateChanged(
+                SM->GetState());
+        }
     }
 }
 
@@ -106,89 +110,109 @@ static void ReplaceWidget(TObjectPtr<UUserWidget>& CurrentWidget, const TCHAR* P
 
 void UUIManager::ShowStartMenu()
 {
-    ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_MainMenuWidget.BP_MainMenuWidget_C"), GetWorld());
+    if (UWorld* World = GetWorld())
+    {
+        ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_MainMenuWidget.BP_MainMenuWidget_C"), World);
+    }
 }
 
 void UUIManager::ShowHUD()
 {
-    ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_PlayerHUDWidget.BP_PlayerHUDWidget_C"), GetWorld());
+    if (UWorld* World = GetWorld())
+    {
+        ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_PlayerHUDWidget.BP_PlayerHUDWidget_C"), World);
+    }
 }
 
 void UUIManager::ShowPauseMenu()
 {
-    ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_PauseMenuWidget.BP_PauseMenuWidget_C"), GetWorld());
+    if (UWorld* World = GetWorld())
+    {
+        ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_PauseMenuWidget.BP_PauseMenuWidget_C"), World);
+    }
 }
 
 void UUIManager::ShowGameOverMenu()
 {
-    ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_GameOverMenuWidget.BP_GameOverMenuWidget_C"), GetWorld());
+    if (UWorld* World = GetWorld())
+    {
+        ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_GameOverMenuWidget.BP_GameOverMenuWidget_C"), World);
+    }
 }
 
 void UUIManager::ShowLevelCompleteMenu()
 {
-    ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_LevelCompleteWidget.BP_LevelCompleteWidget_C"), GetWorld());
+    if (UWorld* World = GetWorld())
+    {
+        ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_LevelCompleteWidget.BP_LevelCompleteWidget_C"), World);
+    }
 }
 
 void UUIManager::ShowLevelSelectionMenu()
 {
-    ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_LevelSelectionWidget.BP_LevelSelectionWidget_C"), GetWorld());
+    if (UWorld* World = GetWorld())
+    {
+        ReplaceWidget(CurrentWidget, TEXT("/Game/Widgets/BP_LevelSelectionWidget.BP_LevelSelectionWidget_C"), World);
+    }
 }
 
 void UUIManager::SetUIOnlyMode()
 {
-    APlayerController* PC = UGameplayStatics::GetPlayerController(GetWorld(), 0);
-    FInputModeUIOnly InputMode;
-    PC->SetInputMode(InputMode);
-    PC->SetShowMouseCursor(true);
+    if (UWorld* World = GetWorld())
+    {
+        if (APlayerController* PC = UGameplayStatics::GetPlayerController(World, 0)) {
+            FInputModeUIOnly InputMode;
+            PC->SetInputMode(InputMode);
+            PC->SetShowMouseCursor(true);
+        }
+    }
 }
 
 void UUIManager::SetGameOnlyMode()
 {
-    APlayerController* PC = UGameplayStatics::GetPlayerController(GetWorld(), 0);
-    if (!PC) return;
+    if (UWorld* World = GetWorld())
+    {
+        if (APlayerController* PC = UGameplayStatics::GetPlayerController(World, 0)) {
 
-    PC->EnableInput(PC);
-    PC->SetShowMouseCursor(false);
+            PC->EnableInput(PC);
+            PC->SetShowMouseCursor(false);
 
-    FInputModeGameOnly InputMode;
-    PC->SetInputMode(InputMode);
+            FInputModeGameOnly InputMode;
+            PC->SetInputMode(InputMode);
+        }
+    }
 }
 
 void UUIManager::ProcessStateChange()
 {
-
-    UWorld* World = GetWorld();
-    if (!World)
+    if (UWorld* World = GetWorld())
     {
-        UE_LOG(LogWorldSwap, Error, TEXT("ProcessStateChange: World invalid"));
-        return;
-    }
-
-    switch (PendingState)
-    {
-    case EGameState::Start:
-        ShowStartMenu();
-        SetUIOnlyMode();
-        break;
-    case EGameState::Gameplay:
-        SetGameOnlyMode();
-        ShowHUD();
-        break;
-    case EGameState::Pause:
-        ShowPauseMenu();
-        SetUIOnlyMode();
-        break;
-    case EGameState::GameOver:
-        ShowGameOverMenu();
-        SetUIOnlyMode();
-        break;
-    case EGameState::LevelComplete:
-        ShowLevelCompleteMenu();
-        SetUIOnlyMode();
-        break;
-    case EGameState::LevelSelection:
-        ShowLevelSelectionMenu();
-        SetUIOnlyMode();
-        break;
+        switch (PendingState)
+        {
+        case EGameState::Start:
+            ShowStartMenu();
+            SetUIOnlyMode();
+            break;
+        case EGameState::Gameplay:
+            SetGameOnlyMode();
+            ShowHUD();
+            break;
+        case EGameState::Pause:
+            ShowPauseMenu();
+            SetUIOnlyMode();
+            break;
+        case EGameState::GameOver:
+            ShowGameOverMenu();
+            SetUIOnlyMode();
+            break;
+        case EGameState::LevelComplete:
+            ShowLevelCompleteMenu();
+            SetUIOnlyMode();
+            break;
+        case EGameState::LevelSelection:
+            ShowLevelSelectionMenu();
+            SetUIOnlyMode();
+            break;
+        }
     }
 }

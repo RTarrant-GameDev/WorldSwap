@@ -75,7 +75,7 @@ public:
 	void CollectablePickedUp();
 	
 	UPROPERTY()
-	TObjectPtr <ATimerObject> TimerRef;
+	TWeakObjectPtr<ATimerObject> TimerRef;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Collectables")
 	int32 CurrentCollectablesCollected = 0;
@@ -102,7 +102,7 @@ protected:
 	void InitTimer();
 
 	UPROPERTY()
-	TObjectPtr<ALevelEndpoint> LevelEndpointRef;
+	TWeakObjectPtr<ALevelEndpoint> LevelEndpointRef;
 
 	UFUNCTION(BlueprintCallable, Category = "Timer")
 	int32 GetWorldSwapTimeRemaining() const;

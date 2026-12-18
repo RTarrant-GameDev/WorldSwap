@@ -43,7 +43,7 @@ private:
     TObjectPtr<UUserWidget> CurrentWidget = nullptr;
 
     UPROPERTY()
-    TObjectPtr<APlayerController> CachedPC;
+    TWeakObjectPtr<APlayerController> CachedPC;
 
     EGameState PendingState;
 };

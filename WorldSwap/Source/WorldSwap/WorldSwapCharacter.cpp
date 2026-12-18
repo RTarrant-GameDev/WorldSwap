@@ -107,7 +107,11 @@ void AWorldSwapCharacter::Look(const FInputActionValue& Value)
 
 void AWorldSwapCharacter::Pause()
 {
-	Cast<AWorldSwapGameMode>(UGameplayStatics::GetGameMode(GetWorld()))->PauseGame();
+	if (UWorld* World = GetWorld()) {
+		if (AWorldSwapGameMode* GameMode = Cast<AWorldSwapGameMode>(UGameplayStatics::GetGameMode(World))) {
+			GameMode->PauseGame();
+		}
+	}
 }
 
 void AWorldSwapCharacter::DoMove(float Right, float Forward)

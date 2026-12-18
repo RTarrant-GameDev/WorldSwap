@@ -47,6 +47,9 @@ public:
     void LoadBonusLevel();
 
     UFUNCTION(BlueprintCallable)
+    void ReloadCurrentLevel();
+
+    UFUNCTION(BlueprintCallable)
     void LoadNextLevel();
 
     UFUNCTION(BlueprintCallable)

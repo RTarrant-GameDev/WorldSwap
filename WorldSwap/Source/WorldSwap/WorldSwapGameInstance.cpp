@@ -57,6 +57,14 @@ void UWorldSwapGameInstance::LoadBonusLevel()
     LoadLevel(TEXT("FirstLevel"));
 }
 
+void UWorldSwapGameInstance::ReloadCurrentLevel()
+{
+    if (UWorld* World = GetWorld()) {
+        const FName CurrentLevelName(*UGameplayStatics::GetCurrentLevelName(World, true));
+        LoadLevel(CurrentLevelName);
+    }
+}
+
 void UWorldSwapGameInstance::LoadNextLevel()
 {
     const int32 NextIndex = CurrentLevelIndex + 1;
