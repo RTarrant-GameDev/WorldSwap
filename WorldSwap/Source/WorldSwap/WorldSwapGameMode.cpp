@@ -54,7 +54,12 @@ int32 AWorldSwapGameMode::GetLivesCount() const
 
 void AWorldSwapGameMode::SetWorldSwapState(int32 swapState)
 {
+	if (WorldSwapState == swapState) {
+		return;
+	}
+
 	WorldSwapState = swapState;
+	OnWorldSwapStateChanged.Broadcast(swapState);
 
 	ResetWorldSwapTimer();
 }
@@ -307,8 +312,6 @@ void AWorldSwapGameMode::HandleWorldSwapTimerExpired()
 		: 0;
 
 	SetWorldSwapState(NewState);
-
-	ScheduleNextWorldSwap();
 }
 
 void AWorldSwapGameMode::UpdateWorldSwapCountdown()

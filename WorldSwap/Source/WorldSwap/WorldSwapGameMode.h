@@ -18,6 +18,8 @@ enum class ERestartReason : uint8
 
 class UGameStateSubSystem;
 class UWorldSwapGameInstance;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnWorldSwapStateChanged, int32, WorldSwapStateNumber);
 /**
  *  Simple GameMode for a third person game
  */
@@ -48,6 +50,9 @@ public:
 	void SetWorldSwapState(int32 swapState);
 
 	int32 GetWorldSwapState() const;
+
+	UPROPERTY(BlueprintAssignable)
+	FOnWorldSwapStateChanged OnWorldSwapStateChanged;
 
 	UFUNCTION(BlueprintCallable, Category = "Menus")
 	void StartGame();

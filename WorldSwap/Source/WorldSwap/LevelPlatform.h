@@ -19,9 +19,6 @@ class WORLDSWAP_API ALevelPlatform : public AActor
 public:	
 	// Sets default values for this actor's properties
 	ALevelPlatform();
-
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category ="Platform Movement")
 	TObjectPtr<ULevelPlatform_MovementComponent> PlatformMovementComponent;
@@ -38,11 +35,15 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WorldSwap")
 	int32 worldSwapNum; // Will always be set to either 0 (for WorldSwap State 1) or 1 (for WorldSwap State 2)
 
+	UFUNCTION()
+	void SetPlatformState(int32 NewSwapState);
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
-	bool DoesWorldSwapNumMatch();
+	bool DoesWorldSwapNumMatch(int32 SwapStateToCompare);
 
 protected:
 	UPROPERTY()
